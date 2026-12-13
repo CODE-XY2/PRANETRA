@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 204 33% 97%;
+    --foreground: 206 34% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 206 34% 19%;
+    --primary: 175 84% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 202 52% 94%;
+    --secondary-foreground: 203 61% 18%;
+    --muted: 204 30% 93%;
+    --muted-foreground: 206 20% 42%;
+    --accent: 149 44% 94%;
+    --accent-foreground: 183 87% 21%;
+    --destructive: 0 74% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 203 28% 88%;
+    --input: 203 28% 85%;
+    --ring: 175 84% 32%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 206 43% 8%;
+    --foreground: 196 42% 92%;
+    --card: 205 42% 12%;
+    --card-foreground: 196 42% 92%;
+    --primary: 173 74% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 204 38% 17%;
+    --secondary-foreground: 196 42% 92%;
+    --muted: 204 34% 16%;
+    --muted-foreground: 201 25% 70%;
+    --accent: 174 42% 16%;
+    --accent-foreground: 168 72% 82%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 204 32% 22%;
+    --input: 204 32% 24%;
+    --ring: 173 74% 42%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: #F4F8FA;
+    color: #203342;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-color: #0b151d;
+    color: #e4f0f5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Global Dark Mode surface harmony for portal sub-cards and tables */
+.dark .bg-\[\#F4F8FA\] {
+  background-color: #10202b !important;
+}
+.dark .bg-white {
+  background-color: #132533 !important;
+}
+.dark .bg-white\/95 {
+  background-color: rgba(16, 32, 43, 0.95) !important;
+}
+.dark .bg-\[\#E8F2F8\],
+.dark .bg-\[\#E8F2F8\]\/60 {
+  background-color: #173041 !important;
+}
+.dark .bg-\[\#E7F5EE\] {
+  background-color: #113430 !important;
+}
+.dark .text-\[\#12344A\],
+.dark .text-\[\#203342\] {
+  color: #e6f2f7 !important;
+}
+.dark .text-\[\#425767\],
+.dark .text-\[\#54697a\] {
+  color: #9cb7c9 !important;
+}
+.dark .text-\[\#075E63\] {
+  color: #5eead4 !important;
+}
+.dark .border-\[\#dce6ee\],
+.dark .border-\[\#cbd9e3\],
+.dark .border-\[\#e4edf3\],
+.dark .border-\[\#eef3f7\],
+.dark .border-\[\#d4e5f0\],
+.dark .border-\[\#cde0ec\] {
+  border-color: #234053 !important;
+}
+.dark .bg-red-50,
+.dark .bg-red-50\/70,
+.dark .bg-red-50\/40,
+.dark .bg-red-50\/30 {
+  background-color: rgba(127, 29, 29, 0.25) !important;
+}
+.dark .bg-amber-50,
+.dark .bg-amber-50\/40 {
+  background-color: rgba(120, 53, 15, 0.26) !important;
+}
+.dark .text-red-900,
+.dark .text-red-800\/80 {
+  color: #fecaca !important;
+}
+.dark .text-amber-950,
+.dark .text-amber-900,
+.dark .text-amber-800 {
+  color: #fde68a !important;
+}
+.dark .text-emerald-900,
+.dark .text-emerald-800 {
+  color: #a7f3d0 !important;
+}
+
+.leaflet-container {
+  z-index: 1;
+  border-radius: 0.75rem;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.86) contrast(1.04) saturate(0.85);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: #132533;
+  color: #e6f2f7;
+  border: 1px solid #264559;
+}
+
+.dark .leaflet-control-zoom a {
+  background-color: #132533;
+  color: #e6f2f7;
+  border-color: #264559;
+}
+
+.dark .recharts-cartesian-axis-tick-value tspan {
+  fill: #a7c0d0;
+}
+.dark .recharts-legend-item-text {
+  color: #d7ebf5 !important;
+}
+.dark .recharts-default-tooltip {
+  background-color: #10202b !important;
+  border-color: #2a4a60 !important;
+  color: #e6f2f7 !important;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.sos-pulse {
+  animation: pulseSoft 2.4s infinite;
+}
